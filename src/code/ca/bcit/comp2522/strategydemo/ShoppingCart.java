@@ -3,27 +3,29 @@ package ca.bcit.comp2522.strategydemo;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ShoppingCart
+class ShoppingCart
 {
     private ShippingStrategy shippingStrategy;
     private final List<Item> itemList;
 
-    ShoppingCart()
-    {
-        itemList = new ArrayList<>();
-    }
-
-    void setShippingStrategy(final ShippingStrategy shippingStrategy)
+    public ShoppingCart(final ShippingStrategy shippingStrategy,
+                        final List<Item> itemList)
     {
         this.shippingStrategy = shippingStrategy;
+        this.itemList = itemList;
     }
 
-    void addItem(final Item item)
+    public void addItem(final Item item)
     {
         itemList.add(item);
     }
 
-    double calculateShipping()
+    public void setShippingStrategy(final ShippingStrategy shippingStrategy)
+    {
+        this.shippingStrategy = shippingStrategy;
+    }
+
+    public double calculateShipping()
     {
         double weight = 0.0;
 
